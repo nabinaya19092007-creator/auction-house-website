@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuctionHouse - Live Auctions</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fffbeb}
+nav{background:#111827;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1100px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#92400e;margin-bottom:10px}
+.sub{color:#555;margin-bottom:30px}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{background:#fff;width:300px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002}
+.card h2{font-size:55px;margin-bottom:12px}
+.card h3{color:#92400e;margin-bottom:10px}
+.card p{color:#555;margin:6px 0}
+.price{font-size:20px;font-weight:bold;color:#d97706!important}
+.time{background:#fef3c7;color:#92400e;padding:6px 14px;border-radius:15px;font-weight:bold;display:inline-block;margin:12px 0}
+input{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;margin-bottom:12px;text-align:center}
+button{background:#d97706;color:#fff;border:none;padding:12px 30px;border-radius:25px;font-weight:bold;cursor:pointer;width:100%}
+button:hover{background:#92400e}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>🔨 AuctionHouse</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="auctions.html">Auctions</a>
+<a href="items.html">Items</a>
+<a href="bids.html">My Bids</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>🔥 Live Auctions</h1>
+<p class="sub">Bid pannunga, win pannunga!</p>
+
+<div class="grid">
+<div class="card">
+<h2>🎨</h2><h3>Antique Painting</h3>
+<p>Current Bid</p><p class="price" id="p1">₹5,00,000</p>
+<span class="time">⏰ Ends in 2h 15m</span>
+<input id="b1" type="number" placeholder="Enter your bid ₹">
+<button onclick="bid('b1','p1')">Place Bid</button>
+</div>
+
+<div class="card">
+<h2>🚗</h2><h3>Vintage Car 1965</h3>
+<p>Current Bid</p><p class="price" id="p2">₹25,00,000</p>
+<span class="time">⏰ Ends in 5h 40m</span>
+<input id="b2" type="number" placeholder="Enter your bid ₹">
+<button onclick="bid('b2','p2')">Place Bid</button>
+</div>
+
+<div class="card">
+<h2>💎</h2><h3>Diamond Necklace</h3>
+<p>Current Bid</p><p class="price" id="p3">₹8,50,000</p>
+<span class="time">⏰ Ends in 1h 05m</span>
+<input id="b3" type="number" placeholder="Enter your bid ₹">
+<button onclick="bid('b3','p3')">Place Bid</button>
+</div>
+
+<div class="card">
+<h2>⌚</h2><h3>Rolex Watch</h3>
+<p>Current Bid</p><p class="price" id="p4">₹12,00,000</p>
+<span class="time">⏰ Ends in 3h 30m</span>
+<input id="b4" type="number" placeholder="Enter your bid ₹">
+<button onclick="bid('b4','p4')">Place Bid</button>
+</div>
+
+<div class="card">
+<h2>🏺</h2><h3>Ancient Vase</h3>
+<p>Current Bid</p><p class="price" id="p5">₹3,25,000</p>
+<span class="time">⏰ Ends in 6h 10m</span>
+<input id="b5" type="number" placeholder="Enter your bid ₹">
+<button onclick="bid('b5','p5')">Place Bid</button>
+</div>
+
+<div class="card">
+<h2>🪙</h2><h3>Gold Coins Set</h3>
+<p>Current Bid</p><p class="price" id="p6">₹6,75,000</p>
+<span class="time">⏰ Ends in 45m</span>
+<input id="b6" type="number" placeholder="Enter your bid ₹">
+<button onclick="bid('b6','p6')">Place Bid</button>
+</div>
+</div>
+</div>
+
+<footer>© 2026 AuctionHouse | Online Auction Website</footer>
+<script>
+function bid(inputId,priceId){
+let val=document.getElementById(inputId).value;
+if(val==''){alert('Bid amount enter pannunga');return;}
+document.getElementById(priceId).innerText='₹'+Number(val).toLocaleString('en-IN');
+alert('Bid Placed Successfully ✅\nYour Bid: ₹'+Number(val).toLocaleString('en-IN'));
+}
+</script>
+</body>
+</html>
