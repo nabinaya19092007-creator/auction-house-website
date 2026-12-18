@@ -1,90 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Royal Auction</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuctionHouse - Home</title>
 <style>
-body{margin:0;font-family:Arial;background:#111;color:white}
-nav{display:flex;justify-content:space-between;padding:20px 40px;background:#000}
-nav b{color:gold;font-size:25px}
-nav a{color:white;text-decoration:none;margin-left:25px}
-.hero{text-align:center;padding:80px 20px;background:linear-gradient(#000,#3a2c00)}
-.hero h1{font-size:58px;color:gold}
-button{background:gold;border:0;padding:13px 30px;border-radius:25px;font-weight:bold;cursor:pointer}
-h2{text-align:center;color:gold;font-size:40px}
-#lots{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;padding:30px}
-.card{background:#222;border:1px solid gold;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:22px}
-.card img{width:100%;height:220px;object-fit:cover}
-.price{color:gold;font-size:23px;font-weight:bold}
-footer{text-align:center;padding:25px;background:#000}
-.search{text-align:center}
-.search input{width:80%;max-width:500px;padding:15px;border-radius:25px;border:2px solid gold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fffbeb}
+nav{background:#111827;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.hero{text-align:center;padding:70px 20px}
+.hero h1{font-size:48px;color:#92400e;margin-bottom:15px}
+.hero p{color:#555;font-size:18px;margin-bottom:28px}
+.btn{background:#d97706;color:#fff;padding:14px 30px;border-radius:25px;text-decoration:none;font-weight:bold;margin:5px;display:inline-block}
+.btn:hover{background:#92400e}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:20px}
+.card{background:#fff;width:260px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002;text-align:center}
+.card h2{font-size:45px;margin-bottom:12px}
+.card h3{color:#92400e;margin-bottom:10px}
+.card p{color:#555}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
 </style>
 </head>
 <body>
-<nav><b>👑 Royal Auction</b>
-<div><a href="#">Home</a><a href="#lots">Auctions</a><a href="#">About</a><a href="#">Contact</a></div>
+<nav>
+<h2>🔨 AuctionHouse</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="auctions.html">Auctions</a>
+<a href="items.html">Items</a>
+<a href="bids.html">My Bids</a>
+<a href="login.html">Login</a>
+</div>
 </nav>
-<section class="hero">
-<h1>Bid. Win. Own History.</h1>
-<p>Discover rare paintings, jewellery, cars and antiques.</p>
-<button onclick="document.getElementById('lots').scrollIntoView()">Start Bidding</button>
-</section>
-<div class="search"><input id="search" placeholder="Search..." onkeyup="show()"></div>
-<h2>Featured Lots</h2>
-<div id="lots"></div>
-<footer>© 2026 Royal Auction</footer>
-<script>
-let lots=[
-["Vintage Painting",150000,"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600"],
-["Diamond Necklace",800000,"https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=600"],
-["Luxury Watch",500000,"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600"],
-["Antique Vase",200000,"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=600"],
-["Vintage Car",2500000,"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"],
-["Gold Watch",250000,"https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600"],
-["Royal Sofa",350000,"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"],
-["Old Camera",60000,"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600"],
-["Gold Ring",180000,"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600"],
-["Pearl Earrings",90000,"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600"],
-["Antique Clock",120000,"https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600"],
-["Silver Coin Set",75000,"https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600"],
-["Crystal Vase",55000,"https://images.unsplash.com/photo-1612196808214-b7e239e5f6dc?w=600"],
-["Antique Phone",35000,"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"],
-["Treasure Box",45000,"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600"],
-["Luxury Handbag",220000,"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"],
-["Classic Guitar",95000,"https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600"],
-["Diamond Watch",950000,"https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600"]
-];function show(){
-let s=(document.getElementById("search")?.value||"").toLowerCase();
-document.getElementById("lots").innerHTML=lots
-.map((x,i)=>({x,i}))
-.filter(o=>o.x[0].toLowerCase().includes(s))
-.map(o=>`<div class="card"><img src="${o.x[2]}"><h3>${o.x[0]}</h3><p>Current Bid</p><p class="price">₹${o.x[1].toLocaleString("en-IN")}</p><button onclick="bid(${o.i})">Place Bid</button></div>`).join("");
-}
-function bid(i){
-lots[i][1]+=10000;
-show();
-document.getElementById("bidHistory").innerHTML+="<p>"+lots[i][0]+" - ₹"+lots[i][1]+"</p>";
-alert("Bid placed successfully!");
-}
-show();
-</script>
-</body><div id="timer" style="position:fixed;bottom:20px;right:20px;background:gold;color:black;padding:15px 22px;border-radius:30px;font-weight:bold;font-size:18px;z-index:99">⏰ Auction Ends In: 02:00:00</div>
-<script>
-    
-let t=7200;
-setInterval(()=>{
-t--;
-let h=String(Math.floor(t/3600)).padStart(2,"0");
-let m=String(Math.floor(t%3600/60)).padStart(2,"0");
-let s=String(t%60).padStart(2,"0");
-document.getElementById("timer").innerText="⏰ Auction Ends In: "+h+":"+m+":"+s;
-},1000);
-</script><button onclick="login()" style="position:fixed;top:75px;right:20px;background:gold;color:black;border:none;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer;z-index:99">Login</button>
-<script>
-function login(){
-let name=prompt("Unga peru enna?");
-if(name) alert("Welcome "+name+" ❤️");
-}
-</script><h3>Bid History</h3>
-<div id="bidHistory"></div>
-<br><br><br><br>
+
+<div class="hero">
+<h1>Bid. Win. Own It. 🏆</h1>
+<p>India's trusted online auction house for rare and valuable items</p>
+<a class="btn" href="auctions.html">Live Auctions</a>
+<a class="btn" href="items.html">View Items</a>
+</div>
+
+<div class="grid">
+<div class="card"><h2>🎨</h2><h3>Paintings</h3><p>Rare and famous artworks</p></div>
+<div class="card"><h2>🚗</h2><h3>Vintage Cars</h3><p>Classic collectible cars</p></div>
+<div class="card"><h2>💎</h2><h3>Jewellery</h3><p>Diamonds and gold jewellery</p></div>
+<div class="card"><h2>⌚</h2><h3>Luxury Watches</h3><p>Premium branded watches</p></div>
+</div>
+
+<footer>© 2026 AuctionHouse | Online Auction Website</footer>
+</body>
+</html>
