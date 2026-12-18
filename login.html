@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuctionHouse - Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fffbeb}
+nav{background:#111827;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.box{max-width:420px;background:#fff;margin:60px auto;padding:40px 35px;border-radius:18px;box-shadow:0 4px 20px #0002;text-align:center}
+.box h1{font-size:55px}
+.box h2{color:#92400e;margin:10px 0 25px}
+input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin-bottom:16px}
+button{width:100%;background:#d97706;color:#fff;border:none;padding:14px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
+button:hover{background:#92400e}
+p{margin-top:18px;color:#555}
+p a{color:#d97706;font-weight:bold;text-decoration:none}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:60px}
+</style>
+</head>
+<body>
+<nav>
+<h2>🔨 AuctionHouse</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="auctions.html">Auctions</a>
+<a href="items.html">Items</a>
+<a href="bids.html">My Bids</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="box">
+<h1>🔨</h1>
+<h2>Bidder Login</h2>
+<input id="email" type="email" placeholder="Enter Email">
+<input id="pass" type="password" placeholder="Enter Password">
+<select id="type">
+<option>Buyer</option>
+<option>Seller</option>
+<option>Admin</option>
+</select>
+<button onclick="login()">Login</button>
+<p>New bidder? <a href="auctions.html">Join Auction</a></p>
+</div>
+
+<footer>© 2026 AuctionHouse | Online Auction Website</footer>
+<script>
+function login(){
+let e=document.getElementById('email').value;
+let p=document.getElementById('pass').value;
+let t=document.getElementById('type').value;
+if(e==''||p==''){alert('Email and Password enter pannunga');return;}
+alert('Welcome ' + t + ' ✅\nLogin Successful!');
+window.location.href='index.html';
+}
+</script>
+</body>
+</html>
